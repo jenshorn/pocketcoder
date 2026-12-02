@@ -2,8 +2,8 @@
 
 These are the signed Alpine v3.24 main and community indexes used by the workspace,
 desktop and browser images. Keeping their bytes here fixes the package resolver inputs
-for a reviewed build. Upstream mirrors can still remove old package files; refresh the signed
-indexes when a pinned entry returns HTTP 404, then qualify both architectures.
+for a reviewed build. Refresh the signed indexes when an upstream mirror returns
+HTTP 404 for a pinned package.
 The cache filenames come from apk and depend on the repository URL and architecture. Do not rename them.
 
 The current main revision is `v3.24.4-249-gcfb6d670722` and the community
@@ -23,6 +23,8 @@ done
 ```
 
 Review the printed revisions and changed hashes. Update the revisions above.
-Run full image qualification on both architectures before merging. If the
-repository URLs change, remove the old cache files before refreshing. Keep
-exact desktop and Chromium version constraints in their recipes.
+If the repository URLs change, remove the old cache files before refreshing.
+If the new indexes drop a pinned package version, update the exact pin in its
+recipe to a reviewed version available for both architectures. For OpenSSL,
+update `libcrypto3` and `libssl3` together in the workspace and egress recipes.
+Run full image qualification on both architectures before merging.
