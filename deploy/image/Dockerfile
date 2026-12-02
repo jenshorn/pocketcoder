@@ -30,6 +30,13 @@ LABEL org.opencontainers.image.title="PocketCoder workspace" \
   dev.pstdio.pocketcoder.libc="glibc" \
   dev.pstdio.pocketcoder.glibc.root="/opt/glibc" \
   dev.pstdio.pocketcoder.glibc.base.digest="sha256:29ee70762214fe8190cea04ef1c0a84a8365879e047ce8f911ae5a5ab2355fa2"
+# Refresh OpenSSL from the reviewed Alpine indexes while keeping the Bun base pinned.
+COPY apk-indexes/$TARGETARCH/ /var/cache/apk/
+RUN cd /var/cache/apk \
+  && sha256sum -c SHA256SUMS \
+  && touch APKINDEX.*.tar.gz \
+  && apk add libcrypto3=3.5.10-r0 libssl3=3.5.10-r0 \
+  && rm -rf /var/cache/apk/*
 # Openbox needs a passwd record for the UID enforced by the workspace driver.
 RUN addgroup -g 10001 pocketcoder \
   && adduser -D -H -u 10001 -G pocketcoder -h /tmp pocketcoder

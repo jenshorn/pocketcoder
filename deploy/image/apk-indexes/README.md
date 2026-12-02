@@ -1,15 +1,13 @@
 # Pinned Alpine indexes
 
-These are the signed Alpine v3.24 main and community indexes used by the desktop
-and browser images. Keeping their bytes here fixes the package resolver inputs
+These are the signed Alpine v3.24 main and community indexes used by the workspace,
+desktop and browser images. Keeping their bytes here fixes the package resolver inputs
 for a reviewed build. Upstream mirrors can still remove old package files; refresh the signed
 indexes when a pinned entry returns HTTP 404, then qualify both architectures.
 The cache filenames come from apk and depend on the repository URL and architecture. Do not rename them.
 
-The current main revision is `v3.24.4-214-gcca6d169786` and the community
+The current main revision is `v3.24.4-249-gcfb6d670722` and the community
 revision is `v3.24.4-213-ga0277457b84` for both architectures.
-Both architectures were downloaded with `apk update`
-in the exact pinned Bun base, which verifies their repository signatures.
 `SHA256SUMS` binds the copied bytes. Installation still verifies the signed
 indexes and each downloaded package against the base image's trusted keys.
 
