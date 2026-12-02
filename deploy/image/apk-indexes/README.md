@@ -25,6 +25,7 @@ done
 Review the printed revisions and changed hashes. Update the revisions above.
 If the repository URLs change, remove the old cache files before refreshing.
 If the new indexes drop a pinned package version, update the exact pin in its
-recipe to a reviewed version available for both architectures. For OpenSSL,
-update `libcrypto3` and `libssl3` together in the workspace and egress recipes.
+recipe to a reviewed version available for both architectures. Keep the OpenSSL
+packages (`libcrypto3` and `libssl3`) and BusyBox packages (`busybox`,
+`busybox-binsh` and `ssl_client`) in sync between the workspace and egress recipes.
 Run full image qualification on both architectures before merging.
